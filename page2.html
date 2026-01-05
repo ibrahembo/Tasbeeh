@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سبحة الاستغفار الرقمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #e0e5ec;
+            color: #333;
+            overflow: hidden;
+            direction: rtl; /* دعم اللغة العربية */
+        }
+        .back-arrow {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 2.5rem; /* حجم كبير للسهم */
+            color: #333;
+            cursor: pointer;
+            z-index: 1000;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .back-arrow:hover {
+            color: #000;
+            transform: scale(1.1);
+        }
+        .tasbih-device {
+            width: 280px;
+            height: 220px;
+            /* سيتم تحديد الخلفية عبر JavaScript */
+            border-radius: 40% 40% 50% 50% / 10% 10% 80% 80%;
+            box-shadow: 8px 8px 15px rgba(0,0,0,0.2), -8px -8px 15px rgba(255,255,255,0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 0;
+            position: relative;
+            transform: scale(1);
+            transition: background-image 0.5s ease; /* تأثير انتقالي سلس للخلفية */
+        }
+
+        .display-area {
+            width: 80%;
+            height: 55px;
+            background-color: #2c3e50;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            border: 3px solid #f5f5f5;
+        }
+
+        #counter {
+            font-family: 'Digital-7', sans-serif;
+            font-size: 2.5rem;
+            color: #c0c0c0;
+            user-select: none;
+            text-shadow: 0 0 5px #000;
+        }
+
+        @font-face {
+            font-family: 'Digital-7';
+            src: url('https://fonts.cdnfonts.com/s/7288/digital-7.woff') format('woff');
+        }
+
+        .main-button-container {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            background-color: #cccccc;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2), inset 0 2px 5px rgba(255,255,255,0.7);
+            border: 2px solid #888;
+        }
+
+        #main-button {
+            width: 80px;
+            height: 80px;
+            background-color: #e0e0e0;
+            background-image: linear-gradient(to bottom, #f0f0f0, #c0c0c0);
+            border: 1px solid #a0a0a0;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3), 0 2px 5px rgba(0,0,0,0.2);
+            transition: background-color 0.1s, transform 0.1s, box-shadow 0.1s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            color: transparent;
+            outline: none;
+        }
+
+        #main-button:hover {
+            background-color: #d0d0d0;
+        }
+
+        #main-button:active {
+            transform: scale(0.95);
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .reset-button-container {
+            position: absolute;
+            top: 120px;
+            left: 200px; /* تم تعديل الموقع ليتناسب مع RTL */
+            width: 30px;
+            height: 30px;
+            background-color: #cccccc;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1), inset 0 1px 3px rgba(255,255,255,0.5);
+            border: 1px solid #888;
+        }
+
+        #reset-button {
+            width: 24px;
+            height: 24px;
+            background-color: #e0e0e0;
+            background-image: linear-gradient(to bottom, #f0f0f0, #c0c0c0);
+            border: 1px solid #a0a0a0;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+            transition: background-color 0.1s, transform 0.1s, box-shadow 0.1s;
+            font-size: 0;
+            outline: none;
+        }
+
+        #reset-button:hover {
+            background-color: #d0d0d0;
+        }
+        #reset-button:active {
+            transform: scale(0.95);
+            box-shadow: inset 0 0.5px 1.5px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-arrow">
+        <i class="fas fa-arrow-right"></i>
+    </a>
+    
+    <div class="tasbih-device">
+        <div class="display-area">
+            <div id="counter">0</div>
+        </div>
+        <div class="reset-button-container">
+            <button id="reset-button"></button>
+        </div>
+        <div class="main-button-container">
+            <button id="main-button"></button>
+        </div>
+    </div>
+
+    <script>
+        const counterElement = document.getElementById('counter');
+        const mainButton = document.getElementById('main-button');
+        const resetButton = document.getElementById('reset-button');
+        const tasbihDevice = document.querySelector('.tasbih-device');
+
+        let count = 0;
+
+        mainButton.addEventListener('click', () => {
+            count++;
+            counterElement.textContent = count;
+        });
+
+        resetButton.addEventListener('click', () => {
+            count = 0;
+            counterElement.textContent = count;
+        });
+
+        // الجزء الجديد لتغيير لون السبحة نفسها
+        const deviceBackgrounds = [
+            'linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(0,0,0,0.1) 100%), linear-gradient(to bottom, #d2b48c, #a0522d)', /* لون خشبي */
+            'linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(0,0,0,0.1) 100%), linear-gradient(to bottom, #a9a9a9, #555555)', /* لون معدني رمادي */
+            'linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(0,0,0,0.1) 100%), linear-gradient(to bottom, #4a90e2, #2d5a8d)' /* لون أزرق معدني */
+        ];
+
+        function changeDeviceBackground() {
+            const randomIndex = Math.floor(Math.random() * deviceBackgrounds.length);
+            tasbihDevice.style.backgroundImage = deviceBackgrounds[randomIndex];
+        }
+
+        changeDeviceBackground();
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+   :root {
+            --bg-body: #f0f4f7; --bg-card: #ffffff; --text-main: #2d3436;
+            --text-sub: #636e72; --accent: #3498db; --zekr-bg: #f4f7f9;
+            --item-bg: rgba(0,0,0,0.03);
+        }
+        [data-theme="dark"] {
+            --bg-body: #121212; --bg-card: #1e1e1e; --text-main: #e0e0e0;
+            --text-sub: #b0b0b0; --zekr-bg: #2d2d2d;
+            --item-bg: rgba(255,255,255,0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; transition: background 0.3s, color 0.3s; }
+        body { background-color: var(--bg-body); color: var(--text-main); padding: 15px; min-height: 100vh; overflow-x: hidden; }
+        
+        .container { width: 100%; max-width: 900px; background: var(--bg-card); border-radius: 30px; padding: 25px; margin: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
+
+        /* الهيدر */
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; margin-top: 10px; }
+        .date-info h1 { font-size: 22px; font-weight: 700; color: var(--text-main); }
+        .theme-toggle { cursor: pointer; background: var(--item-bg); padding: 10px; border-radius: 12px; border: none; color: var(--text-main); display: flex; }
+
+        /* شريط مواقيت الصلاة */
+        .prayer-bar {
+            display: flex; justify-content: space-around; background: var(--zekr-bg);
+            padding: 20px; border-radius: 20px; margin-bottom: 25px; border: 1px solid rgba(0,0,0,0.05);
+        }
+        .prayer-item { text-align: center; }
+        .p-name { font-size: 11px; color: var(--text-sub); display: block; }
+        .p-time { font-size: 14px; font-weight: 700; color: var(--accent); }
+
+        /* العداد الرئيسي */
+        .main-stat { background: var(--accent); color: white; padding: 25px; border-radius: 25px; margin-bottom: 25px; text-align: center; }
+        .main-stat h3 { font-size: 60px; font-weight: 700; margin: 5px 0; }
+
+        /* الأقسام والفيد */
+        .layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+        .azkar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        
+        .azkar-item { 
+            padding: 55px 5px; border-radius: 20px; text-align: center; cursor: pointer; 
+            border: none; background: var(--item-bg); color: var(--text-main); 
+        }
+        .azkar-item i { font-size: 32px; display: block; margin-bottom: 8px; }
+        .azkar-item p { font-size: 13px; font-weight: bold; }
+
+        /* قسم الذكر العشوائي (الفيد) المكتمل */
+        .daily-zekr-card { 
+            background: var(--zekr-bg); padding: 25px; border-radius: 25px; text-align: center; 
+            min-height: 180px; display: flex; flex-direction: column; justify-content: center; 
+            position: relative; overflow: hidden; border: 1px solid rgba(0,0,0,0.05);
+        }
+        #daily-text { font-size: 17px; line-height: 1.7; font-weight: 500; color: var(--text-main); }
+        .refresh-icon { position: absolute; top: 10px; left: 10px; cursor: pointer; color: var(--accent); opacity: 0.6; }
+        .refresh-icon:hover { opacity: 1; transform: rotate(45deg); }
+        .timer-bar { position: absolute; bottom: 0; left: 0; height: 4px; background: var(--accent); width: 0%; transition: width 90s linear; }
+
+        /* الزر العائم في المنتصف */
+        .floating-container {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            display: none; flex-direction: column; align-items: center; z-index: 2000;
+        }
+        .fab {
+            background: var(--accent); color: white; border: none; padding: 18px 30px;
+            border-radius: 50px; display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4); cursor: pointer; font-weight: bold;
+        }
+        .floating-menu {
+            display: none; flex-direction: column; gap: 10px; margin-bottom: 15px;
+            background: var(--bg-card); padding: 15px; border-radius: 25px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.15); min-width: 200px;
+        }
+        .floating-menu button {
+            background: var(--item-bg); border: none; color: var(--text-main);
+            display: flex; align-items: center; gap: 12px; padding: 12px 20px;
+            border-radius: 15px; font-weight: bold; cursor: pointer; text-align: right;
+        }
+
+        /* نافذة الأذكار التفصيلية */
+        .overlay { position: fixed; inset: 0; background: var(--bg-body); z-index: 3000; display: none; padding: 20px; overflow-y: auto; }
+        .overlay-content { max-width: 700px; margin: 0 auto; }
+        .btn-back { background: var(--bg-card); border: none; padding: 12px; border-radius: 50%; cursor: pointer; margin-bottom: 20px; color: var(--text-main); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        .zekr-card-item { background: var(--bg-card); padding: 20px; border-radius: 15px; margin-bottom: 12px; position: relative; cursor: pointer; color: var(--text-main); }
+        .count-badge { position: absolute; left: 15px; top: 15px; background: var(--accent); color: white; padding: 2px 12px; border-radius: 10px; font-weight: bold; }
+        .done { opacity: 0.3; filter: grayscale(1); pointer-events: none; }
+        .lock-info { color: #e74c3c; font-size: 11px; margin-top: 10px; display: block; font-weight: bold; }
+        .link-card { border: 2px solid var(--primary); cursor: pointer;
+}
+        @media (max-width: 992px) {
+            .azkar-grid, .section-label-main { display: none !important; }
+            .floating-container { display: flex; }
+            .layout { grid-template-columns: 1fr; }
+        }

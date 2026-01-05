@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق أذكاري الاحترافي المتكامل</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+
+    <div class="container">
+        <header class="header">
+            <div class="date-info">
+                <h1 id="g-date">..</h1>
+                <p id="h-date" style="color:var(--accent); font-weight: bold; font-size: 14px;">..</p>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn"><i class="material-icons-round">dark_mode</i></button>
+        </header>
+
+        <div class="prayer-bar">
+            <div class="prayer-item"><span class="p-name">الفجر</span><span class="p-time" id="fajr">--:--</span></div>
+            <div class="prayer-item"><span class="p-name">الظهر</span><span class="p-time" id="dhuhr">--:--</span></div>
+            <div class="prayer-item"><span class="p-name">العصر</span><span class="p-time" id="asr">--:--</span></div>
+            <div class="prayer-item"><span class="p-name">المغرب</span><span class="p-time" id="maghrib">--:--</span></div>
+            <div class="prayer-item"><span class="p-name">العشاء</span><span class="p-time" id="isha">--:--</span></div>
+        </div>
+
+        <div class="main-stat">
+            <p>إجمالي أذكارك اليوم</p>
+            <h3 id="main-count">0</h3>
+            
+        </div>
+
+        <div class="layout">
+            <section>
+                <h2 class="section-label-main" style="margin-bottom:15px; font-size:17px; color:var(--text-sub);">الأقسام</h2>
+                <div class="azkar-grid">
+                    <button class="azkar-item" onclick="openSection('صباح')"><i class="material-icons-round" style="color:#f1c40f">wb_sunny</i><p>الصباح</p></button>
+                    <button class="azkar-item" onclick="openSection('مساء')"><i class="material-icons-round" style="color:#9b59b6">nights_stay</i><p>المساء</p></button>
+                    <button class="azkar-item" onclick="openSection('صلاة')"><i class="material-icons-round" style="color:#2ecc71">mosque</i><p>الصلاة</p></button>
+                    <button class="azkar-item" onclick="openSection('نوم')"><i class="material-icons-round" style="color:#e91e63">bed</i><p>النوم</p></button>
+                    <button class="azkar-item" onclick="openSection('استيقاظ')"><i class="material-icons-round" style="color:#3498db">wb_twilight</i><p>الاستيقاظ</p></button>
+                    <button class="azkar-item" onclick="openSection('تسبيح')"><i class="material-icons-round" style="color:#e67e22">touch_app</i><p>تسبيح</p></button>
+                </div>
+            </section>
+            
+            <section>
+                <h2 style="margin-bottom:15px; font-size:17px; color:var(--text-sub);">ذكر عشوائي</h2>
+                <div class="daily-zekr-card">
+                    <div class="refresh-icon" onclick="setRandomDailyZekr()">
+                        <i class="material-icons-round">refresh</i>
+                    </div>
+                    <p id="daily-text">جاري التحميل...</p>
+                    <div class="timer-bar" id="timer-bar"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="floating-container">
+        <div class="floating-menu" id="menu-items">
+            <button onclick="handleNav('صباح')"><i class="material-icons-round" style="color:#f1c40f">wb_sunny</i> أذكار الصباح</button>
+            <button onclick="handleNav('مساء')"><i class="material-icons-round" style="color:#9b59b6">nights_stay</i> أذكار المساء</button>
+            <button onclick="handleNav('صلاة')"><i class="material-icons-round" style="color:#2ecc71">mosque</i> بعد الصلاة</button>
+            <button onclick="handleNav('تسبيح')"><i class="material-icons-round" style="color:#e67e22">touch_app</i> تسبيح</button>
+        </div>
+        <button class="fab" onclick="toggleMenu()">
+            <i class="material-icons-round">menu_open</i>
+            <span>الأذكار</span>
+        </button>
+    </div>
+
+    <div id="details-overlay" class="overlay">
+        <div class="overlay-content">
+            <button class="btn-back" onclick="closeOverlay()"><i class="material-icons-round">arrow_forward</i></button>
+            <h1 id="overlay-title" style="margin-bottom: 25px;"></h1>
+            <div id="list-container"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
